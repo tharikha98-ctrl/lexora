@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lexora Library Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f5f9;
+    color: #222;
+}
+
+header {
+    background: #101b35;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #e8bd68;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: none;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+nav button:hover {
+    color: #e8bd68;
+}
+
+.page {
+    display: none;
+    padding: 45px 8%;
+    min-height: 75vh;
+}
+
+.active {
+    display: block;
+}
+
+.hero {
+    background: linear-gradient(120deg, #101b35, #263d69);
+    color: white;
+    padding: 75px 30px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+    color: #e8bd68;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.btn {
+    background: #d9ad59;
+    color: #101b35;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px 5px;
+}
+
+.btn:hover {
+    background: #f0cb82;
+}
+
+.section-title {
+    text-align: center;
+    margin: 30px 0;
+    color: #101b35;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000012;
+    text-align: center;
+}
+
+.card h3 {
+    color: #17294c;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.form-box {
+    background: white;
+    max-width: 430px;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000015;
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 22px;
+    color: #101b35;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-box .btn {
+    width: 100%;
+    margin: 12px 0;
+}
+
+.subject {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.subject:hover {
+    transform: translateY(-5px);
+    background: #fff8e9;
+}
+
+.book {
+    text-align: left;
+    border-left: 4px solid #d9ad59;
+}
+
+.book p {
+    margin-top: 7px;
+}
+
+#catalogue {
+    padding-top: 25px;
+}
+
+#results {
+    margin-top: 25px;
+}
+
+footer {
+    background: #101b35;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.small {
+    color: #666;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    header {
+        text-align: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .page {
+        padding: 25px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LEXORA LIBRARY</div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('about')">About</button>
+        <button onclick="showPage('login')">Login</button>
+        <button onclick="showPage('register')">Register</button>
+        <button onclick="showPage('catalogue')">Visit Library</button>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+
+    <div class="hero">
+        <h1>Welcome to Lexora Library</h1>
+        <p>
+            Discover Knowledge, Explore Ideas and Expand Your World.
+            <br>
+            Your gateway to learning and knowledge.
+        </p>
+
+        <br>
+
+        <button class="btn" onclick="showPage('login')">
+            Login
+        </button>
+
+        <button class="btn" onclick="showPage('register')">
+            Register
+        </button>
+
+        <button class="btn" onclick="showPage('catalogue')">
+            Just for Visit
+        </button>
+    </div>
+
+    <h2 class="section-title">Explore Our Library</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Wide Collection</h3>
+            <p>Explore books from different subjects and topics.</p>
+        </div>
+
+        <div class="card">
+            <h3>Easy Search</h3>
+            <p>Find books easily using our search facility.</p>
+        </div>
+
+        <div class="card">
+            <h3>Learn Anytime</h3>
+            <p>Discover new ideas and improve your knowledge.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+
+    <h1 class="section-title">About Lexora Library</h1>
+
+    <div class="card">
+        <p>
+            Lexora Library is a digital library platform designed
+            to make learning simple and accessible.
+        </p>
+        <br>
+        <p>
+            Users can explore different subjects, browse topics,
+            search for books and discover useful learning resources.
+        </p>
+        <br>
+        <p>
+            Our aim is to encourage reading, learning and knowledge
+            sharing among students and readers.
+        </p>
+    </div>
+
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="page">
+
+    <div class="form-box">
+        <h2>Member Login</h2>
+
+        <form onsubmit="loginUser(event)">
+            <input type="email" id="loginEmail"
+                   placeholder="Email Address" required>
+
+            <input type="password" id="loginPassword"
+                   placeholder="Password" required>
+
+            <button class="btn" type="submit">Login</button>
+        </form>
+
+        <p class="small">
+            Don't have an account?
+            <a href="#" onclick="showPage('register')">Register here</a>
+        </p>
+
+        <p class="small">
+            Demo login: demo@lexora.com / 12345
+        </p>
+    </div>
+
+</section>
+
+<!-- REGISTER PAGE -->
+<section id="register" class="page">
+
+    <div class="form-box">
+        <h2>Create an Account</h2>
+
+        <form onsubmit="registerUser(event)">
+
+            <input type="text" id="regName"
+                   placeholder="Full Name" required>
+
+            <input type="email" id="regEmail"
+                   placeholder="Email Address" required>
+
+            <input type="password" id="regPassword"
+                   placeholder="Create Password" required>
+
+            <input type="password" id="confirmPassword"
+                   placeholder="Confirm Password" required>
+
+            <button class="btn" type="submit">
+                Create Account
+            </button>
+
+        </form>
+    </div>
+
+</section>
+
+<!-- CATALOGUE PAGE -->
+<section id="catalogue" class="page">
+
+    <h1 class="section-title">Library Catalogue</h1>
+
+    <div class="card">
+        <h3>Explore Our Books</h3>
+        <p id="welcomeText">Welcome to Lexora Library!</p>
+        <br>
+
+        <input type="text" id="searchInput"
+               placeholder="Search by book, author, subject or topic..."
+               oninput="searchBooks()">
+
+        <select id="subjectFilter" onchange="filterBooks()">
+            <option value="all">All Subjects</option>
+        </select>
+
+        <p id="bookCount"></p>
+    </div>
+
+    <h2 class="section-title">Subjects</h2>
+
+    <div class="cards" id="subjects"></div>
+
+    <h2 class="section-title">Books</h2>
+
+    <div class="cards" id="results"></div>
+
+</section>
+
+<footer>
+    <p>© 2026 Lexora Library Management System</p>
+    <p>Knowledge is the Key to Success</p>
+</footer>
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    if (pageId === "catalogue") {
+        displayBooks(books);
+    }
+
+    window.scrollTo(0, 0);
+}
+
+
+// DEMO BOOK DATA
+
+const books = [
+
+{subject:"Science", topic:"Physics", title:"Concepts of Physics", author:"H.C. Verma"},
+{subject:"Science", topic:"Chemistry", title:"Organic Chemistry", author:"Morrison"},
+{subject:"Science", topic:"Biology", title:"Biology", author:"Campbell"},
+{subject:"Science", topic:"Astronomy", title:"The Universe", author:"Stephen Hawking"},
+
+{subject:"Mathematics", topic:"Algebra", title:"Higher Algebra", author:"Hall and Knight"},
+{subject:"Mathematics", topic:"Geometry", title:"Geometry", author:"Euclid"},
+{subject:"Mathematics", topic:"Calculus", title:"Calculus", author:"James Stewart"},
+
+{subject:"Computer Science", topic:"Programming", title:"Python Programming", author:"John Zelle"},
+{subject:"Computer Science", topic:"Web Development", title:"HTML and CSS", author:"Jon Duckett"},
+{subject:"Computer Science", topic:"Database", title:"Database Systems", author:"Elmasri"},
+
+{subject:"English", topic:"Grammar", title:"English Grammar", author:"Wren and Martin"},
+{subject:"English", topic:"Literature", title:"Selected Stories", author:"Various Authors"},
+
+{subject:"History", topic:"World History", title:"World History", author:"William McNeill"},
+{subject:"History", topic:"Indian History", title:"India's Ancient Past", author:"R.S. Sharma"},
+
+{subject:"Geography", topic:"Physical Geography", title:"Physical Geography", author:"Savindra Singh"},
+{subject:"Geography", topic:"World Geography", title:"World Geography", author:"Majid Husain"},
+
+{subject:"Commerce", topic:"Accounting", title:"Financial Accounting", author:"T.S. Grewal"},
+{subject:"Commerce", topic:"Economics", title:"Principles of Economics", author:"Mankiw"},
+
+{subject:"Literature", topic:"Poetry", title:"Selected Poems", author:"Various Authors"},
+{subject:"Literature", topic:"Novels", title:"Classic Novels", author:"Various Authors"},
+
+{subject:"General Knowledge", topic:"Current Affairs", title:"General Knowledge", author:"Manohar Pandey"},
+{subject:"Technology", topic:"Artificial Intelligence", title:"Artificial Intelligence", author:"Stuart Russell"}
+
+];
+
+
+// DISPLAY SUBJECTS
+
+function displaySubjects() {
+
+    let subjectList = [...new Set(books.map(book => book.subject))];
+
+    let container = document.getElementById("subjects");
+
+    container.innerHTML = "";
+
+    subjectList.forEach(subject => {
+
+        let count = books.filter(book =>
+            book.subject === subject
+        ).length;
+
+        container.innerHTML += `
+            <div class="card subject"
+                 onclick="selectSubject('${subject}')">
+
+                <h3>${subject}</h3>
+                <p>${count} Books</p>
+                <p>Click to Explore</p>
+
+            </div>
+        `;
+    });
+
+    let filter = document.getElementById("subjectFilter");
+
+    subjectList.forEach(subject => {
+        filter.innerHTML += `
+            <option value="${subject}">${subject}</option>
+        `;
+    });
+}
+
+
+// DISPLAY BOOKS
+
+function displayBooks(list) {
+
+    let container = document.getElementById("results");
+
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        container.innerHTML =
+            "<div class='card'>No books found.</div>";
+    }
+
+    list.forEach(book => {
+
+        container.innerHTML += `
+            <div class="card book">
+
+                <h3>${book.title}</h3>
+
+                <p><b>Author:</b> ${book.author}</p>
+
+                <p><b>Subject:</b> ${book.subject}</p>
+
+                <p><b>Topic:</b> ${book.topic}</p>
+
+            </div>
+        `;
+    });
+
+    document.getElementById("bookCount").innerText =
+        "Total Books Available: " + list.length;
+}
+
+
+// SELECT SUBJECT
+
+function selectSubject(subject) {
+
+    document.getElementById("subjectFilter").value = subject;
+
+    let filtered = books.filter(book =>
+        book.subject === subject
+    );
+
+    displayBooks(filtered);
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// SEARCH BOOKS
+
+function searchBooks() {
+
+    let search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    let filtered = books.filter(book =>
+
+        book.title.toLowerCase().includes(search) ||
+        book.author.toLowerCase().includes(search) ||
+        book.subject.toLowerCase().includes(search) ||
+        book.topic.toLowerCase().includes(search)
+
+    );
+
+    displayBooks(filtered);
+}
+
+
+// FILTER BOOKS
+
+function filterBooks() {
+
+    let subject = document.getElementById("subjectFilter").value;
+
+    let filtered;
+
+    if (subject === "all") {
+        filtered = books;
+    } else {
+        filtered = books.filter(book =>
+            book.subject === subject
+        );
+    }
+
+    displayBooks(filtered);
+}
+
+
+// REGISTER FUNCTION
+
+function registerUser(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("regName").value;
+    let email = document.getElementById("regEmail").value;
+    let password = document.getElementById("regPassword").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("lexoraUsers")) || [];
+
+    let exists = users.find(user => user.email === email);
+
+    if (exists) {
+        alert("This email is already registered!");
+        return;
+    }
+
+    users.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    localStorage.setItem("lexoraUsers", JSON.stringify(users));
+
+    alert("Registration Successful!");
+
+    document.querySelector("#register form").reset();
+
+    showPage("login");
+}
+
+
+// LOGIN FUNCTION
+
+function loginUser(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    if (email === "demo@lexora.com" && password === "12345") {
+
+        alert("Welcome to Lexora Library!");
+
+        document.getElementById("welcomeText").innerText =
+            "Welcome, Demo Member!";
+
+        showPage("catalogue");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("lexoraUsers")) || [];
+
+    let user = users.find(u =>
+        u.email === email && u.password === password
+    );
+
+    if (user) {
+
+        alert("Login Successful!");
+
+        document.getElementById("welcomeText").innerText =
+            "Welcome, " + user.name + "!";
+
+        showPage("catalogue");
+
+    } else {
+
+        alert("Invalid Email or Password!");
+
+    }
+}
+
+
+// INITIALIZE WEBSITE
+
+displaySubjects();
+displayBooks(books);
+
+</script>
+
+</body>
+</html>
